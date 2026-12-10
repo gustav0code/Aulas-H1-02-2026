@@ -2,11 +2,36 @@
 
 **Branch da funcionalidade**: `001-catalogo-filmes`
 **Criada em**: 2026-12-10
-**Status**: Rascunho
+**Status**: Clarificada
 **Entrada**: "Desenvolva um sistema de gerenciamento de filmes de um catálogo. Considere todos
 os atributos, operações e regras de negócio da seção 3 do enunciado. Defina requisitos
 funcionais, histórias de usuário e critérios de aceitação. Não inclua avaliações, usuários ou
 autenticação."
+
+## Clarifications
+
+### Sessão 2026-12-10 (`/speckit.clarify`)
+
+- P: Espaços no início/fim de Titulo e Diretor devem ser mantidos? → R: Não. Os valores são
+  armazenados sem espaços nas extremidades (`Trim`), e a comparação de duplicidade usa os
+  valores já aparados.
+- P: Qual é o "ano atual" usado na validação? → R: O ano da data corrente do servidor no
+  momento da requisição (`DateTime.Now.Year`); o próprio ano atual é válido.
+- P: Existe limite máximo de tamanho para Titulo e Diretor? → R: Não; o enunciado não
+  define limite e a constituição proíbe regras fora do escopo.
+- P: O PUT exige todos os campos ou permite atualização parcial? → R: Exige todos os campos
+  (substituição completa, semântica REST do PUT). O `id` vem somente da rota; não existe
+  campo `id` no corpo, garantindo que o identificador não seja alterado.
+- P: Se `Disponivel` não for informado, qual o valor padrão? → R: `true` no cadastro.
+  No PUT o campo também é obrigatório pela substituição completa; se omitido no JSON,
+  assume `true`.
+- P: Como os identificadores são gerados? → R: Inteiro sequencial iniciando em 1,
+  incrementado a cada cadastro; ids de filmes excluídos não são reutilizados.
+- P: A listagem possui ordenação? → R: Sim, por `Id` crescente (ordem de cadastro).
+- P: Qual formato das mensagens de erro? → R: `ProblemDetails` (RFC 9457) com `title`,
+  `status` e `detail` descrevendo a regra violada; para 400 de validação, o campo `errors`
+  lista os campos inválidos.
+- P: O catálogo inicia com filmes de exemplo? → R: Não, inicia vazio.
 
 ## Cenários de usuário e testes *(obrigatório)*
 
@@ -131,7 +156,10 @@ Como responsável pelo catálogo, quero excluir um filme que não faz mais parte
 - **RF-011**: Os dados DEVEM permanecer entre requisições enquanto a aplicação estiver em
   execução, podendo ser perdidos ao reiniciá-la.
 - **RF-012**: Respostas de erro: 400 (dados inválidos), 404 (filme inexistente),
-  409 (duplicidade).
+  409 (duplicidade), no formato `ProblemDetails`.
+- **RF-013**: Titulo e Diretor DEVEM ser armazenados sem espaços nas extremidades.
+- **RF-014**: Identificadores DEVEM ser sequenciais a partir de 1 e não reutilizados.
+- **RF-015**: A listagem DEVE ser ordenada por `Id` crescente.
 
 ### Fora do escopo
 
