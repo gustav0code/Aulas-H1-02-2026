@@ -78,6 +78,18 @@ CatalogoFilmes.API ─────────► CatalogoFilmes.Application ─
 O repositório é registrado como **Singleton** (mesma lista em todas as requisições) e o
 serviço como **Scoped**.
 
+## Spec Kit
+
+A estrutura foi inicializada com a CLI oficial:
+
+```bash
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+specify init --here --integration copilot --script ps
+```
+
+Os comandos do agente (GitHub Copilot) ficam em `.github/skills/speckit-*`; os templates e
+scripts em `.specify/`.
+
 ## Artefatos do Spec Kit
 
 | Etapa | Arquivo |
