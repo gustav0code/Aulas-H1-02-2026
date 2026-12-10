@@ -1,6 +1,6 @@
 # Respostas — Atividade SDD (Catálogo de Filmes)
 
-**Aluno(s):** ______________________________________
+Aluno(s): Gustavo Ferreira Santos 049854
 
 ---
 
@@ -131,12 +131,13 @@ evita.
 
 ## Relato final
 
-> ✏️ *Revise esta seção com a sua experiência pessoal antes de entregar.*
-
 **Dificuldades encontradas**
 
-- Preparar o ambiente: o Spec Kit depende do `uv` (gerenciador Python) e de um agente de
-  IA compatível; foi necessário instalar e configurar essas ferramentas além do .NET 10 SDK.
+- Preparar o ambiente: o Spec Kit depende do `uv` (gerenciador Python), que não estava
+  instalado; foi instalado via `pip` antes de instalar a CLI `specify`. Além disso, a versão
+  atual da CLI não aceita mais a opção `--ai` do roteiro: foi preciso consultar
+  `specify init --help` e usar `--integration copilot`. Os comandos do agente também
+  mudaram de nome (`/speckit-specify` em vez de `/speckit.specify`).
 - Escrever uma especificação completa sem detalhes de tecnologia exigiu pensar em casos que
   o enunciado não deixava claros (espaços nas pontas do título, valor padrão de
   `Disponivel`, id negativo na rota, JSON malformado). As perguntas do `/speckit.clarify`
