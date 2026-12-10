@@ -1,22 +1,32 @@
+using CatalogoFilmes.API.Handlers;
+using CatalogoFilmes.Application.Services;
+using CatalogoFilmes.Domain.Repositories;
+using CatalogoFilmes.Infrastructure.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// Erros no formato ProblemDetails + tradução das exceções de negócio (400/404/409).
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ExcecaoHandler>();
+
+// Injeção de dependência.
+// Singleton: a mesma lista em memória é usada em todas as requisições.
+builder.Services.AddSingleton<IFilmeRepository, FilmeRepository>();
+builder.Services.AddScoped<IFilmeService, FilmeService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
 if (app.Environment.IsDevelopment())
 {
+    // Documento OpenAPI em /openapi/v1.json
     app.MapOpenApi();
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
 
 app.MapControllers();
 
