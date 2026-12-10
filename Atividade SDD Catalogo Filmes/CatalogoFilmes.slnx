@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CatalogoFilmes.API/CatalogoFilmes.API.csproj" />
+  <Project Path="CatalogoFilmes.Application/CatalogoFilmes.Application.csproj" />
+  <Project Path="CatalogoFilmes.Domain/CatalogoFilmes.Domain.csproj" />
+  <Project Path="CatalogoFilmes.Infrastructure/CatalogoFilmes.Infrastructure.csproj" />
+</Solution>
