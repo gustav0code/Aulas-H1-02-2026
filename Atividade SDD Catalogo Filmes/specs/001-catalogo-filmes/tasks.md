@@ -43,7 +43,8 @@ diferentes, sem dependência).
 
 ## Fase 3 — História 1: Cadastrar filme (P1)
 
-- [ ] T018 [US1] Implementar `FilmeService.Cadastrar` com verificação de duplicidade
+- [ ] T018 [US1] Implementar `FilmeService.Cadastrar` com verificação de duplicidade,
+      verificação + gravação dentro do lock de escrita do serviço
 - [ ] T019 [US1] Implementar `POST /api/filmes` em `FilmesController` retornando 201 +
       `Location` (`CreatedAtAction`)
 
@@ -60,12 +61,13 @@ diferentes, sem dependência).
 ## Fase 6 — História 4: Atualizar filme (P2)
 
 - [ ] T024 [US4] Implementar `FilmeService.Atualizar` (404, validação, duplicidade
-      ignorando o próprio id)
+      ignorando o próprio id), dentro do lock de escrita
 - [ ] T025 [US4] Implementar `PUT /api/filmes/{id:int}` retornando 204
 
 ## Fase 7 — História 5: Excluir filme (P3)
 
-- [ ] T026 [US5] Implementar `FilmeService.Excluir` (404 se inexistente)
+- [ ] T026 [US5] Implementar `FilmeService.Excluir` (404 se inexistente), dentro do lock
+      de escrita
 - [ ] T027 [US5] Implementar `DELETE /api/filmes/{id:int}` retornando 204
 
 ## Fase 8 — Polimento e documentação
@@ -74,7 +76,8 @@ diferentes, sem dependência).
 - [ ] T029 [P] Documentar os endpoints com `ProducesResponseType` e comentários XML
 - [ ] T030 Fixar porta HTTP 5080 em `launchSettings.json`
 - [ ] T031 Executar `dotnet build` sem erros nem avisos
-- [ ] T032 Executar o roteiro do `quickstart.md` e registrar o resultado
+- [ ] T032 Criar `scripts/verificar-api.ps1` que executa o roteiro do `quickstart.md`
+      e confere os códigos HTTP; executar e registrar o resultado
 - [ ] T033 Criar `README.md` com instruções de execução
 - [ ] T034 Criar `respostas.md` com as questões teóricas e o relato final
 

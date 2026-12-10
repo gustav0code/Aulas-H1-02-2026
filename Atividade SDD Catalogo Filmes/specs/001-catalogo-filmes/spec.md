@@ -22,9 +22,9 @@ autenticação."
 - P: O PUT exige todos os campos ou permite atualização parcial? → R: Exige todos os campos
   (substituição completa, semântica REST do PUT). O `id` vem somente da rota; não existe
   campo `id` no corpo, garantindo que o identificador não seja alterado.
-- P: Se `Disponivel` não for informado, qual o valor padrão? → R: `true` no cadastro.
-  No PUT o campo também é obrigatório pela substituição completa; se omitido no JSON,
-  assume `true`.
+- P: Se `Disponivel` não for informado, qual o valor padrão? → R: `true`. O campo é
+  opcional tanto no cadastro quanto na atualização; se omitido no JSON, assume `true`.
+  (Corrigido após `/speckit.analyze`, achado A1.)
 - P: Como os identificadores são gerados? → R: Inteiro sequencial iniciando em 1,
   incrementado a cada cadastro; ids de filmes excluídos não são reutilizados.
 - P: A listagem possui ordenação? → R: Sim, por `Id` crescente (ordem de cadastro).
@@ -131,9 +131,10 @@ Como responsável pelo catálogo, quero excluir um filme que não faz mais parte
 
 - Título/diretor com espaços nas extremidades (ex.: `"  Matrix  "`).
 - Ano de lançamento exatamente igual ao ano atual (válido) e ao ano atual + 1 (inválido).
-- Corpo da requisição ausente ou JSON malformado.
-- Requisições simultâneas de cadastro.
-- Identificadores negativos ou zero na rota.
+- Corpo da requisição ausente ou JSON malformado → 400 (RF-016).
+- Requisições simultâneas de cadastro com o mesmo título/diretor → apenas uma é aceita; as
+  demais recebem 409.
+- Identificadores negativos ou zero na rota → tratados como inexistentes (404).
 
 ## Requisitos *(obrigatório)*
 
@@ -160,6 +161,8 @@ Como responsável pelo catálogo, quero excluir um filme que não faz mais parte
 - **RF-013**: Titulo e Diretor DEVEM ser armazenados sem espaços nas extremidades.
 - **RF-014**: Identificadores DEVEM ser sequenciais a partir de 1 e não reutilizados.
 - **RF-015**: A listagem DEVE ser ordenada por `Id` crescente.
+- **RF-016**: Corpo ausente, JSON malformado ou com tipos inválidos DEVE retornar
+  400 Bad Request.
 
 ### Fora do escopo
 
