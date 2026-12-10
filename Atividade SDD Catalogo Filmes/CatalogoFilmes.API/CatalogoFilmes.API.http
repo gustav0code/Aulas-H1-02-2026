@@ -1,0 +1,104 @@
+@CatalogoFilmes_HostAddress = http://localhost:5080
+
+### 1. Listar filmes (catálogo vazio -> 200 [])
+GET {{CatalogoFilmes_HostAddress}}/api/filmes
+Accept: application/json
+
+### 2. Cadastrar filme válido (201 + Location)
+POST {{CatalogoFilmes_HostAddress}}/api/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Cidade de Deus",
+  "diretor": "Fernando Meirelles",
+  "anoLancamento": 2002,
+  "disponivel": true
+}
+
+### 3. Cadastrar outro filme (201)
+POST {{CatalogoFilmes_HostAddress}}/api/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Central do Brasil",
+  "diretor": "Walter Salles",
+  "anoLancamento": 1998
+}
+
+### 4. Duplicado ignorando maiúsculas/minúsculas (409)
+POST {{CatalogoFilmes_HostAddress}}/api/filmes
+Content-Type: application/json
+
+{
+  "titulo": "CIDADE DE DEUS",
+  "diretor": "fernando meirelles",
+  "anoLancamento": 2002
+}
+
+### 5. Título só com espaços (400)
+POST {{CatalogoFilmes_HostAddress}}/api/filmes
+Content-Type: application/json
+
+{
+  "titulo": "   ",
+  "diretor": "Alguém",
+  "anoLancamento": 2000
+}
+
+### 6. Ano inválido (400)
+POST {{CatalogoFilmes_HostAddress}}/api/filmes
+Content-Type: application/json
+
+{
+  "titulo": "Filme do Futuro",
+  "diretor": "Alguém",
+  "anoLancamento": 3000
+}
+
+### 7. Consultar por id (200)
+GET {{CatalogoFilmes_HostAddress}}/api/filmes/1
+
+### 8. Consultar inexistente (404)
+GET {{CatalogoFilmes_HostAddress}}/api/filmes/999
+
+### 9. Atualizar (204)
+PUT {{CatalogoFilmes_HostAddress}}/api/filmes/1
+Content-Type: application/json
+
+{
+  "titulo": "Cidade de Deus",
+  "diretor": "Fernando Meirelles",
+  "anoLancamento": 2002,
+  "disponivel": false
+}
+
+### 10. Atualizar para título+diretor de outro filme (409)
+PUT {{CatalogoFilmes_HostAddress}}/api/filmes/1
+Content-Type: application/json
+
+{
+  "titulo": "central do brasil",
+  "diretor": "WALTER SALLES",
+  "anoLancamento": 1998,
+  "disponivel": true
+}
+
+### 11. Atualizar inexistente (404)
+PUT {{CatalogoFilmes_HostAddress}}/api/filmes/999
+Content-Type: application/json
+
+{
+  "titulo": "Qualquer",
+  "diretor": "Qualquer",
+  "anoLancamento": 2000,
+  "disponivel": true
+}
+
+### 12. Excluir (204)
+DELETE {{CatalogoFilmes_HostAddress}}/api/filmes/1
+
+### 13. Excluir novamente (404)
+DELETE {{CatalogoFilmes_HostAddress}}/api/filmes/1
+
+### 14. Documento OpenAPI
+GET {{CatalogoFilmes_HostAddress}}/openapi/v1.json
